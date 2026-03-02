@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Advertisement Analytics</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="container mt-4">
+
+<div class="d-flex justify-content-between align-items-center">
+  <h2>Descriptive Analytics Report</h2>
+  <div>
+    <a href="/" class="btn btn-secondary">Upload Another</a>
+  </div>
+</div>
+
+<hr>
+
+<!-- DOWNLOAD BUTTONS -->
+<div class="mb-3">
+  <a href="/download/csv/" class="btn btn-success">Download CSV</a>
+  <a href="/download/excel/" class="btn btn-primary">Download Excel</a>
+  <a href="/download/pdf/" class="btn btn-danger">Download PDF</a>
+</div>
+
+<!-- 1) TABLE FIRST -->
+<h4 class="mt-4">Descriptive Table (describe)</h4>
+<div class="table-responsive">
+  {{ desc_table_html|safe }}
+</div>
+
+<!-- 2) STATEMENTS IN MIDDLE -->
+<h4 class="mt-4">Column-wise Statements</h4>
+
+{% for block in analysis %}
+  <div class="card mb-3">
+    <div class="card-header fw-bold">{{ block.title }}</div>
+    <div class="card-body">
+      <ul class="mb-0">
+        {% for line in block.lines %}
+          <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endfor %}
+
+<!-- 3) GRAPHS LAST -->
+<h4 class="mt-4">Graphical Analysis</h4>
+
+{% if graphs|length == 0 %}
+  <div class="alert alert-warning">No numeric columns found, so graphs are not generated.</div>
+{% endif %}
+
+{% for g in graphs %}
+  <div class="card mb-4">
+    <div class="card-header fw-bold">{{ g.title }}</div>
+    <div class="card-body">
+      <img src="data:image/png;base64,{{ g.img }}" class="img-fluid">
+    </div>
+  </div>
+{% endfor %}
+
+</body>
+</html>
